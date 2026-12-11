@@ -4,3 +4,11 @@
 .claude/skills/gitnexus-guide/SKILL.md
 .claude/skills/gitnexus-impact-analysis/SKILL.md
 .claude/skills/gitnexus-refactoring/SKILL.md
+
+# 跨平台系统垃圾（2026-12-11 补齐）
+.DS_Store
+._*
+Thumbs.db
+desktop.ini
+__pycache__/
+*.py[cod]
