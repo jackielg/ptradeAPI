@@ -37,7 +37,7 @@ PTrade 平台 API 参考文档（手动维护），是 SimTradeLab 沙箱实现�
 ### 跨项目角色
 - 本目录是 PTrade API 的"事实标准"
 - SimTradeLab 的 ptrade/ 沙箱实现必须与本文档**对齐**
-- SimTradeData 的 `field_mappings.py` 必须映射到本文档定义的 PTrade 列名
+- SimTradeData 的 `simtradedata/config/field_mappings.py` 必须映射到本文档定义的 PTrade 列名
 - 三项目对 PTrade API 的理解必须**统一**
 
 ### 工具脚本
@@ -53,7 +53,7 @@ PTrade 平台 API 参考文档（手动维护），是 SimTradeLab 沙箱实现�
 <!-- gitnexus:start -->
 # GitNexus — Code Intelligence
 
-This project is indexed by GitNexus as **ptradeAPI** (4773 symbols, 4970 relationships, 0 execution flows).
+This project is indexed by GitNexus as **ptradeAPI**（统计数字随重建变化，以 `.gitnexus/meta.json` 现值为准）。
 
 > Index stale? Run `node .gitnexus/run.cjs analyze --index-only` from the project root — it auto-selects an available runner. No `.gitnexus/run.cjs` yet? Bootstrap with `npx`, `bunx`, or `pnpm dlx` — e.g. `bunx gitnexus@latest analyze` (npm 11 npx crash; #1939).
 

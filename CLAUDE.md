@@ -15,7 +15,7 @@ PTrade 平台 API 参考文档，包含中英文版本及券商版本差异。�
 <!-- gitnexus:start -->
 # GitNexus — Code Intelligence
 
-This project is indexed by GitNexus as **ptradeAPI** (4773 symbols, 4970 relationships, 0 execution flows).
+This project is indexed by GitNexus as **ptradeAPI**（统计数字随重建变化，以 `.gitnexus/meta.json` 现值为准）。
 
 > Index stale? Run `node .gitnexus/run.cjs analyze --index-only` from the project root — it auto-selects an available runner. No `.gitnexus/run.cjs` yet? Bootstrap with `npx`, `bunx`, or `pnpm dlx` — e.g. `bunx gitnexus@latest analyze` (npm 11 npx crash; #1939).
 
