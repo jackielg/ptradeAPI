@@ -1,6 +1,6 @@
 # AGENTS.md — ptradeAPI
 
-> 核验: 2026-12-11 | 权威范围: API 参考文档仓库级唯一权威 | 保鲜规则: SimTradeLab/docs/Orca 五角色协作手册.md §13.11
+> 核验: 2026-12-11 | 权威范围: API 参考文档仓库级唯一权威 | 保鲜规则: SimTradeLab/docs/Orca_五角色协作手册.md §13.11
 
 ## 定位
 PTrade 平台 API 参考文档（手动维护），是 SimTradeLab 沙箱实现和策略开发的"金标准"。
