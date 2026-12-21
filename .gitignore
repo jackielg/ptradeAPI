@@ -12,3 +12,9 @@ Thumbs.db
 desktop.ini
 __pycache__/
 *.py[cod]
+
+# 本地运行态与索引目录（2026-12-21 从 .git/info/exclude 收编入版本库）
+# 原先只写在主仓 .git/info/exclude，对本机 worktree 不共享；收编后所有检出与协作者一致
+.gitnexus/
+/data/
+/research/
