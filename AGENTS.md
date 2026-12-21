@@ -7,14 +7,18 @@ PTrade 平台 API 参考文档（手动维护），是 SimTradeLab 沙箱实现�
 包含中英文版本、券商版本差异、行业概念数据说明。
 
 ## 项目类型
-**参考文档项目** — 本目录以 Markdown 文档为主，**没有可执行 Python 代码**。
-仅 `check_links.py`（链接检查）和 `example.py`（最小示例）两个工具脚本。
+**参考文档项目** — 本目录以 Markdown 文档为主，附少量确定性工具脚本（无业务逻辑、无运行时服务）。
+除文档外含四个 Python 组件：`check_links.py`（链接/锚点检查）、`scripts/build_api_index.py`（从四份原文生成 API 索引）、`skills/ptrade-strategy/scripts/check_strategy.py`（策略静态校验）、`example.py`（最小示例）；`tests/` 为对应单测。
 
 ## 关键命令
-- 检查链接: `python check_links.py`
+- 检查链接与锚点: `python3 check_links.py`（0 broken 为过）
+- 校验 API 索引是否陈旧: `python3 scripts/build_api_index.py --check`（与原文一致为过；重写用无 `--check`）
+- 跑全部单测: `python3 -m unittest discover -s tests`
+- 校验券商策略: `python3 skills/ptrade-strategy/scripts/check_strategy.py <策略.py> --broker <community|guosheng|dongguan|shanxi> --python-version 3.5 --mode backtest`
 
 ## 内容结构
 - `docs/README.md` — 文档入口
+- `docs/api-index.md` — 按 API 名称检索的四版本索引（生成物，由 `scripts/build_api_index.py` 从原文生成）
 - `docs/getting-started/` — 新手入门
 - `docs/api-reference/` — API 参考（中文）
 - `docs/api-reference-en/` — API 参考（英文）
@@ -22,16 +26,21 @@ PTrade 平台 API 参考文档（手动维护），是 SimTradeLab 沙箱实现�
 - `docs/industry-concept-data.md` — 行业/概念数据
 - `docs/version-differences.md` — 券商版本差异
 - `docs/advanced/` — 高级主题
-- `docs/original/` — 原始抓取的官方文档
-- `docs/versions/` — 历次抓取版本快照
+- `docs/original/` — 原始抓取的官方文档（四版本主文档 + 财务文档，生成物的唯一事实源）
+- `docs/versions/` — 历次抓取版本快照（含生成物 `api-inventory.json`）
 - `docs/examples.md` — 使用示例
+- `scripts/build_api_index.py` — 从 `docs/original/` 生成 API 索引与版本清单
+- `tests/` — 文档与技能的单元测试
+- `skills/ptrade-strategy/` — Ptrade 策略编写/审查技能（含 `scripts/check_strategy.py` 静态校验器）
+- `.github/workflows/docs.yml` — 文档 CI（索引陈旧检测 + 链接检查 + 单测）
+- `check_links.py` — 链接/锚点检查
 - `example.py` — 最小 Python 示例
 - `README.md` / `README_CN.md` / `README_DE.md` — 项目说明
 
 ## 规则
 
 ### 文档维护
-- 本目录为**参考文档**，**不自动修改**
+- 本目录为**参考文档**，**不自动修改**（`docs/api-index.md` 与 `docs/versions/api-inventory.json` 是生成物除外，它们只由 `scripts/build_api_index.py` 从 `docs/original/` 原文生成，不得手改）
 - 新增/更新 API 必须基于 PTrade 官方最新发布
 - 策略开发时参考本目录 + `SimTradeLab/docs/PTrade_API_Complete_Reference.md`
 - 官方文档原文保留在 `docs/original/`，编辑过的版本在 `docs/api-reference/`
@@ -43,8 +52,11 @@ PTrade 平台 API 参考文档（手动维护），是 SimTradeLab 沙箱实现�
 - 三项目对 PTrade API 的理解必须**统一**
 
 ### 工具脚本
-- `check_links.py` 用于检查文档内链完整性
+- `check_links.py` 检查文档内链与锚点完整性（剥代码块、解析相对路径/目录 README/#heading），0 broken 为过
+- `scripts/build_api_index.py` 从 `docs/original/` 四份原文生成 `docs/api-index.md` 与 `docs/versions/api-inventory.json`；`--check` 做陈旧检测，原文变动后须重跑
+- `skills/ptrade-strategy/scripts/check_strategy.py` 校验券商策略的语法、禁止导入、文档 API 清单与回调签名（仅静态检查，不证明平台兼容）
 - `example.py` 是最小调用示例，运行前需先安装 SimTradeLab
+- `tests/` 为上述工具的单元测试，`python3 -m unittest discover -s tests` 运行
 
 ## Out of Scope
 - 🚫 永远不要推送到 upstream (kay-ou) 仓库
