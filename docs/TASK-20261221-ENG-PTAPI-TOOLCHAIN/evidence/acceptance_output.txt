@@ -1,0 +1,24 @@
+# 验收命令原始输出（交付头 6d41f4d）
+采集时间: 2026-12-21T11:55:52Z
+
+## AC1 新 checker 函数名存在
+anchor_checker
+rc=0
+
+## AC2 framework.md 锚点已修
+ANCHOR_FIXED
+rc=0
+
+## AC3 build_api_index --check
+API index and version inventory match the original documents.
+rc=0
+
+## AC4 unittest discover
+Ran 10 tests in 0.029s
+
+OK
+
+## AC5 porcelain 空 + commit 数
+porcelain=[]
+commit_count=5（B1 b476214 / B2 2dd82d9 / B3 2754f0e / B4 6d41f4d / 胶囊 2c4741d）
+COMMITTED_OK（rc=0）

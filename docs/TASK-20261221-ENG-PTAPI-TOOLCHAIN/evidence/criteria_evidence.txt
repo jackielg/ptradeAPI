@@ -1,0 +1,24 @@
+# A1/A4/A5 判据证据
+
+## A1 链接检查（交付头）
+Checked 4188 local links; 0 broken.
+基点 201dab8 旧 checker 假绿: 总链接 328 / 无效 0（剥锚点只查文件存在）
+基点 201dab8 用新 checker 扫同树: 3489 links, 36 broken（全 missing heading）
+
+## A4 docs/original/ 四份原文 SHA-256（vs 基点 201dab8，逐字节不变）
+Ptrade社区  base=58f74d8793b54519  head=58f74d8793b54519  SAME
+Ptrade国盛  base=27c9ad5b53e4cfa1  head=27c9ad5b53e4cfa1  SAME
+Ptrade东莞  base=b9df66601c3e71ed  head=b9df66601c3e71ed  SAME
+Ptrade山西  base=3c92c7b6202a36c5  head=3c92c7b6202a36c5  SAME
+
+## A5 本地独有事实文件（vs 基点 201dab8 零改动）
+(空=零改动)
+
+## A5 平台限制/性能/迁移关键词命中数（基线=交付后，一致）
+version-differences.md: 6
+versions/comparison.md: 6
+supported-libraries.md: 2
+
+## 生成物可复现性（重跑生成器后 --check 与 git 状态）
+API index and version inventory match the original documents.
+git status（生成物应无变化）: []
